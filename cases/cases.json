@@ -1,0 +1,30 @@
+{
+  "problem": "valid-parentheses",
+  "about": "Shared test cases. Every language's tests read this file. text holds only ( ) [ ] { }; expected says whether every opener is closed by the same kind, in the right order, with nothing left over. The very deep strings (10,000 levels) are built in the tests.",
+  "approaches": ["deletePairs", "stack"],
+  "cases": [
+    { "name": "empty", "text": "", "expected": true },
+    { "name": "one round pair", "text": "()", "expected": true },
+    { "name": "one square pair", "text": "[]", "expected": true },
+    { "name": "one curly pair", "text": "{}", "expected": true },
+    { "name": "episode example", "text": "({[]}[])", "expected": true },
+    { "name": "crossing", "text": "([)]", "expected": false },
+    { "name": "two openers", "text": "((", "expected": false },
+    { "name": "two closers", "text": "))", "expected": false },
+    { "name": "one opener left over", "text": "(()", "expected": false },
+    { "name": "one closer too many", "text": "())", "expected": false },
+    { "name": "wrong way round", "text": ")(", "expected": false },
+    { "name": "every kind nested", "text": "{[()]}", "expected": true },
+    { "name": "flat, one kind", "text": "()()()()()", "expected": true },
+    { "name": "flat, every kind", "text": "()[]{}", "expected": true },
+    { "name": "nested, one kind", "text": "((((()))))", "expected": true },
+    { "name": "nested and flat mixed", "text": "{[()()]([])}{}", "expected": true },
+    { "name": "wrong kind", "text": "(]", "expected": false },
+    { "name": "single opener", "text": "(", "expected": false },
+    { "name": "single closer", "text": "]", "expected": false },
+    { "name": "crossing deep inside", "text": "{[({)}]}", "expected": false },
+    { "name": "right counts, wrong order", "text": "}{][)(", "expected": false },
+    { "name": "first pair fine, second open", "text": "()[", "expected": false },
+    { "name": "closer of another kind at the end", "text": "{()[]]", "expected": false }
+  ]
+}

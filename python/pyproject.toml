@@ -1,0 +1,15 @@
+[project]
+name = "valid-parentheses"
+version = "1.0.0"
+description = "Valid parentheses: delete pairs, and one pass with a stack"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["."]
